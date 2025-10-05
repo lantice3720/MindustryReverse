@@ -1,0 +1,6 @@
+rootProject.name = 'mindustry-reverse'
+
+includeBuild('Mindustry')
+includeBuild('Arc')
+
+include 'analysis'

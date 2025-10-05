@@ -1,0 +1,16 @@
+plugins {
+    id 'java'
+}
+
+project(':analysis') {
+    // We only have documents here. Do we even need to add this as a project?
+}
+
+tasks.register('buildAll') {
+    dependsOn gradle.includedBuild('Arc').task(':publishToMavenLocal')
+    dependsOn gradle.includedBuild('Mindustry').task(':build')
+}
+
+tasks.register('buildMindustry') {
+    dependsOn gradle.includedBuild('Mindustry').task(':core:compileJava')
+}
